@@ -1,0 +1,101 @@
+[project]
+name = "vangohear"
+version = "0.1.0"
+description = "Bot-free audio transcription CLI for macOS"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "VangoHear Team", email = "contact@vangohear.dev"}
+]
+keywords = ["transcription", "speech-to-text", "audio", "cli", "macos"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+dependencies = [
+    # Core
+    "click>=8.1.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    
+    # Audio processing
+    "sounddevice>=0.4.6",
+    "webrtcvad>=2.0.10",
+    "numpy>=1.24.0",
+    
+    # Async and networking
+    "httpx>=0.25.0",
+    "aiofiles>=23.0.0",
+    
+    # Output formats
+    "pyyaml>=6.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+deepgram = [
+    "deepgram-sdk>=3.0.0",
+]
+whisper = [
+    "faster-whisper>=1.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "hypothesis>=6.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+all = [
+    "vangohear[deepgram,whisper]",
+]
+
+[project.scripts]
+vangohear = "vangohear.cli.commands:main"
+
+[project.urls]
+Homepage = "https://github.com/vangohear/vangohear"
+Repository = "https://github.com/vangohear/vangohear"
+Issues = "https://github.com/vangohear/vangohear/issues"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+select = ["E", "F", "W", "C90", "I", "N", "UP", "B", "A", "C4", "PT", "SIM"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["src/vangohear"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

@@ -1,0 +1,99 @@
+# VangoHear Configuration Example
+# Copy this to config.yaml and customize for your setup
+
+# Audio configuration
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_duration: 0.1
+  format: s16le
+  
+  # Voice Activity Detection
+  use_vad: true
+  vad_aggressiveness: 2  # 0-3, higher = more aggressive
+  
+  # Device preferences
+  aggregate_device_name: "vangohear-aggregate"
+  system_device: "BlackHole 2ch"
+  mic_device: "MacBook Pro Microphone"
+  
+  # FFmpeg optimization
+  use_low_latency: true
+  thread_queue_size: 512
+
+# Speech-to-text configuration
+stt:
+  provider: deepgram  # deepgram or whisper
+  language: auto      # auto, es, or en
+  # api_key: set via DEEPGRAM_API_KEY environment variable
+  
+  # Whisper settings (for local transcription)
+  whisper_model: base  # tiny, base, small, medium, large
+  whisper_buffer: 2.0  # Buffer duration in seconds (lower = faster, higher CPU)
+  whisper_device: auto # auto, cpu, or cuda
+  
+  # Deepgram settings (for cloud transcription)
+  deepgram_model: nova-2
+  deepgram_endpointing: true
+  deepgram_punctuate: true
+  deepgram_diarize: false
+
+# Webhook configuration
+webhook:
+  enabled: false
+  # url: "https://hooks.n8n.io/webhook/your-webhook-id"
+  headers:
+    # Authorization: "Bearer your-token"
+  
+  # Reliability settings
+  retry_count: 3
+  timeout: 5.0
+  max_concurrent: 5
+  use_jitter: true
+  
+  # Idempotency
+  use_idempotency_keys: true
+  
+  # Optional persistence
+  persist_queue: false
+  # queue_db_path: "~/.vangohear/webhook_queue.db"
+
+# Output configuration
+output:
+  directory: sessions
+  save_mode: both  # stream, final, or both
+  formats:
+    - yaml
+    - ndjson
+    - srt
+    - vtt
+  
+  # File organization
+  use_timestamp_prefix: true
+  sanitize_filenames: true
+
+# Pipeline configuration
+pipeline:
+  # Backpressure settings
+  audio_queue_size: 100
+  drop_on_full: false
+  
+  # Metrics
+  enable_metrics: true
+  metrics_interval: 5.0
+  
+  # Graceful shutdown
+  shutdown_timeout: 30.0
+
+# User intervention configuration
+intervention:
+  enabled: true
+  commands:
+    mark: "/mark"
+    correct: "/correct"
+    clarify: "/clarify"
+    note: "/note"
+
+# Global settings
+debug: false
+log_level: INFO  # DEBUG, INFO, WARNING, ERROR

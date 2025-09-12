@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv/
+.uv/
+.python-version
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Project specific
+/sessions/
+/logs/
+*.log
+*.ndjson
+*.srt
+*.vtt
+config.yaml
+.env
+.env.*
+!.env.example
+!config.example.yaml
+
+# Audio files (raw captures)
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.raw
+*.pcm
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+
+# Testing
+htmlcov/
+.coverage.*
+coverage.xml
+*.cover
+
+# Documentation builds
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# Webhook test responses
+webhook_responses/
+test_outputs/
+
+# System
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Credentials and secrets
+*.pem
+*.key
+*.crt
+*.pfx
+api_keys.json
+secrets.yaml
+credentials.json
