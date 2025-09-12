@@ -11,10 +11,10 @@ from rich.console import Console
 from rich.table import Table
 from rich.logging import RichHandler
 
-from ..config import Settings
-from ..models import Language, STTProvider
-from ..logging_config import setup_logging
-from ..__init__ import __version__
+from vangohear.config import Settings
+from vangohear.models import Language, STTProvider
+from vangohear.logging_config import setup_logging
+from vangohear import __version__
 
 console = Console()
 
@@ -248,7 +248,7 @@ def doctor(ctx, check_ffmpeg, check_blackhole, test_aggregate, test_mixing, test
 
 async def _run_pipeline(settings: Settings, session_title: str, input_mode: str):
     """Run the transcription pipeline."""
-    from ..pipeline import TranscriptionPipeline
+    from vangohear.pipeline import TranscriptionPipeline
     
     # Create and run pipeline
     pipeline = TranscriptionPipeline(settings, session_title)

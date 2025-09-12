@@ -49,6 +49,7 @@ class STTConfig(BaseModel):
     whisper_model: Literal["tiny", "base", "small", "medium", "large"] = "base"
     whisper_buffer: float = Field(2.0, ge=0.5, le=10.0)
     whisper_device: Literal["auto", "cpu", "cuda"] = "auto"
+    whisper_compute_type: Literal["int8", "float16", "float32"] = "int8"
     
     deepgram_model: str = "nova-2"
     deepgram_endpointing: bool = True

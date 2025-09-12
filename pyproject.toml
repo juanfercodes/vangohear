@@ -35,6 +35,7 @@ dependencies = [
     # Async and networking
     "httpx>=0.25.0",
     "aiofiles>=23.0.0",
+    "websockets>=12.0",
     
     # Output formats
     "pyyaml>=6.0",
